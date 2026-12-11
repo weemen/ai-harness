@@ -1,0 +1,7 @@
+{
+  "name": "execute",
+  "description": "Execute planned work: run the plan file if present, always write tests, ensure linting and formatting are green, then hand off to a code reviewer agent.",
+  "author": {
+    "name": "Leon Weemen"
+  }
+}

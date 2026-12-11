@@ -1,0 +1,7 @@
+{
+  "name": "push",
+  "description": "Push the current branch and open a Draft PR when there are commits: fill in the PR template (even for drafts), add a structured description when needed, validate GitHub Actions and mergeability, and report the PR link.",
+  "author": {
+    "name": "Leon Weemen"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "create-global-rules",
+  "description": "Create or update the project-wide global rules file (AGENTS.md) in the project root, auditing it against the required linter sections, with explicit user approval.",
+  "author": {
+    "name": "Leon Weemen"
+  }
+}
