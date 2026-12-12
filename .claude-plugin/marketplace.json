@@ -6,33 +6,9 @@
   "description": "Reusable AI harness marketplace of workflow skills for use across all projects.",
   "plugins": [
     {
-      "name": "plan",
-      "source": "./plugins/plan",
-      "description": "Transform a feature request into a comprehensive, implementation-ready plan by filling a standardized template through 6 phases, then write it to plans/<feature-slug>.md.",
-      "category": "dev"
-    },
-    {
-      "name": "execute",
-      "source": "./plugins/execute",
-      "description": "Execute planned work: run the plan file if present, always write tests, ensure linting and formatting are green, then hand off to a code reviewer agent.",
-      "category": "dev"
-    },
-    {
-      "name": "commit",
-      "source": "./plugins/commit",
-      "description": "Create a git commit safely: only when tests, linting, and formatting are green, after syncing with main/master, reviewing the working tree, staging files, and writing a multi-line commit message.",
-      "category": "dev"
-    },
-    {
-      "name": "push",
-      "source": "./plugins/push",
-      "description": "Push the current branch and open a Draft PR when there are commits: fill in the PR template (even for drafts), add a structured description when needed, validate GitHub Actions and mergeability, and report the PR link.",
-      "category": "dev"
-    },
-    {
-      "name": "create-global-rules",
-      "source": "./plugins/create-global-rules",
-      "description": "Create or update the project-wide global rules file (AGENTS.md) in the project root, auditing it against the required build-pipeline linter sections, with explicit user approval.",
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "Developer workflow skills (plan, execute, commit, push, create-global-rules) and code-reviewer agent.",
       "category": "dev"
     },
     {

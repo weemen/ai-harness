@@ -23,6 +23,7 @@ Execute the work in a disciplined, repeatable sequence. Perform the steps **in o
 - **Always make sure that formatting is green.** Run the project's formatter and ensure the code is fully formatted.
 
 ## Step 4 — Code review handoff
-
-- Hand off to a code reviewer agent that performs a code review using the latest Claude Opus model (5.5).
-- Address the review feedback before considering the work complete.
+- Invoke the `code-reviewer` subagent with the current git diff and changed files.
+- Wait for the structured review report.
+- Resolve any blocking, critical, or high-severity issues reported by the reviewer.
+- If you have questions always ask the user for clarification.

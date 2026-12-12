@@ -1,0 +1,7 @@
+{
+  "name": "dev",
+  "description": "Developer workflow skills (plan, execute, commit, push, create-global-rules) and code-reviewer agent.",
+  "author": {
+    "name": "Leon Weemen"
+  }
+}

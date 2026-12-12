@@ -1,7 +1,0 @@
-{
-  "name": "plan",
-  "description": "Transform a feature request into a comprehensive, implementation-ready plan by filling a standardized template through 6 phases, then write it to plans/<feature-slug>.md.",
-  "author": {
-    "name": "Leon Weemen"
-  }
-}

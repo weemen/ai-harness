@@ -1,7 +1,0 @@
-{
-  "name": "commit",
-  "description": "Create a git commit safely: only when tests, linting, and formatting are green, after syncing with main/master, reviewing the working tree, staging files, and writing a multi-line commit message.",
-  "author": {
-    "name": "Leon Weemen"
-  }
-}
