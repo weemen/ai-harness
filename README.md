@@ -19,6 +19,13 @@ Agents:
 
 - `deploy`
 
+**`eventsourcing` plugin (`category: "eventsourcing"`)**
+
+Skills:
+- `prepare`
+- `build`
+- `validate`
+
 > There are no versions — every commit brings you to the latest version.
 
 ## Structure
@@ -41,10 +48,24 @@ ai-harness/
     │       ├── commit/SKILL.md
     │       ├── push/SKILL.md
     │       └── create-global-rules/SKILL.md
-    └── deploy/
+    ├── deploy/
+    │   ├── .claude-plugin/plugin.json
+    │   └── skills/
+    │       └── deploy/SKILL.md
+    └── eventsourcing/
         ├── .claude-plugin/plugin.json
+        ├── references/
+        │   ├── spec_app.md
+        │   └── build/
+        │       ├── step1-main-app.md
+        │       ├── step2-http-interface.md
+        │       ├── step3-grpc-interface.md
+        │       ├── step4-sdk.md
+        │       └── step5-projections.md
         └── skills/
-            └── deploy/SKILL.md
+            ├── prepare/SKILL.md
+            ├── build/SKILL.md
+            └── validate/SKILL.md
 ```
 
 ## Install
@@ -55,6 +76,7 @@ Add the marketplace in Claude Code, then install the plugins:
 /plugin marketplace add <path-or-git-url-to-this-repo>
 /plugin install dev@ai-harness
 /plugin install deploy@ai-harness
+/plugin install eventsourcing@ai-harness
 ```
 
 ## Editing a skill

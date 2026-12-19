@@ -1,0 +1,7 @@
+{
+  "name": "eventsourcing",
+  "description": "Event sourcing workflow skills (prepare, build, validate).",
+  "author": {
+    "name": "Leon Weemen"
+  }
+}

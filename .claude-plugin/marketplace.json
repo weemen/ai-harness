@@ -16,6 +16,12 @@
       "source": "./plugins/deploy",
       "description": "TODO - describe when Claude should use the deploy skill.",
       "category": "deploy"
+    },
+    {
+      "name": "eventsourcing",
+      "source": "./plugins/eventsourcing",
+      "description": "Event sourcing workflow skills (prepare, build, validate).",
+      "category": "eventsourcing"
     }
   ]
 }
