@@ -4,7 +4,7 @@
 Build event projections (read-models, event streaming, integrations) that consume entity events and update target storage or message brokers.
 
 ## Condition
-Execute this step **only if** there are projections defined in `spec_app.md` under the `Projections` section. If no projections are specified, the build process is complete.
+Execute this step **only if** there are projections defined in `spec_app.md` under the `Projections` section. If no projections are specified, skip to Step 6.
 
 ## Inputs
 - `spec_app.md` (section: `Projections`)
@@ -48,3 +48,4 @@ Execute this step **only if** there are projections defined in `spec_app.md` und
 
 4. **Wrap-up**:
    - Register all created projections in the application bootstrap / supervisor tree.
+   - Proceed to Step 6 to configure their infrastructure and migrations.

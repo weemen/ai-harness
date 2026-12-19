@@ -55,8 +55,11 @@ spec_app.md (validated)
        │                                  │
        └────────────────┬─────────────────┘
                         │
-                        ▼ (if Projections defined)
+                        ▼ (if Projections defined; otherwise skip)
 [Step 5: Projections (Postgres / Kafka / Integration)]
+                        │
+                        ▼
+[Step 6: Local Infrastructure (Postgres / Flyway / optional Kafka)]
                         │
                         ▼
                Build Complete
@@ -111,10 +114,20 @@ spec_app.md (validated)
 
 ### Step 5: Building Projections
 - **Reference**: Read `${CLAUDE_PLUGIN_ROOT}/skills/build/references/step5-projections.md`
-- **Condition**: Execute **only if** projections are defined under `Projections` in `spec_app.md`. If none are defined, the build is complete.
+- **Condition**: Execute **only if** projections are defined under `Projections` in `spec_app.md`. If none are defined, skip to Step 6.
 - **Summary**:
   - For each projection defined:
     - Create a projection handler listening to events from the designated entity.
     - **Postgres**: Create repository and methods per event to `INSERT`, `UPDATE`, or `DELETE` mapped fields in the Postgres table.
     - **Kafka**: Create a Kafka producer, serialize listed events to JSON, and publish to Kafka topics.
     - **Integration**: Placeholder / no-op for now.
+
+---
+
+### Step 6: Local Infrastructure
+- **Reference**: Read `${CLAUDE_PLUGIN_ROOT}/skills/build/references/step6-local-infrastructure.md`
+- **Condition**: Always execute, including when there are no projections.
+- **Summary**:
+  - Generate Docker Compose services for Postgres and Flyway, and Kafka when a Kafka projection requires it.
+  - Create versioned migrations for the selected persistence and projection storage, and configure all application and projection connections consistently.
+  - Provide a `Makefile` to start and stop the local stack and verify migrations, application startup, and configured projections.
