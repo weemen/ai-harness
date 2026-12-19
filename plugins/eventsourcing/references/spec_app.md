@@ -24,6 +24,10 @@ Does this entity belong to another entity (yes/no), if yes which one?: no
 | Command  |  Requirement to convert to event | Event | Comment | 
 | ---------|----------------------------------|-------|---------|
 
+### Unique Data types for the properties of the Entity
+| Property  |  Type |
+| ---------|--------|
+
 # Projections
 Name: <Name of the projection here>
 Type (Postgres, Kafka, Integration): Postgres
