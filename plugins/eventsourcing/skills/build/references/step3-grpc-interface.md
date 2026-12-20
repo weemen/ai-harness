@@ -1,7 +1,7 @@
 # Step 3: Building the gRPC Interface
 
 ## Purpose
-Define Protocol Buffers (protobuf) contracts, create the library module, and wire gRPC services to the event-sourced domain logic in the main application.
+Define Protocol Buffers (protobuf) contracts, create the independent library project, and wire gRPC services to the event-sourced domain logic in the main application.
 
 ## Condition
 Execute this step **only if** `External Incoming Interface` in `spec_app.md` has the value `grpc`. If not, skip this step.
@@ -18,7 +18,7 @@ Execute this step **only if** `External Incoming Interface` in `spec_app.md` has
 
 2. **Create Library Directory Structure**:
    - In the application root folder, create a library folder named `<Application name>-lib`.
-   - Inside `<Application name>-lib`, create a subfolder named `<Application name>-protobuf`.
+   - Inside `<Application name>-lib`, create an independent project folder named `<Application name>-protobuf`, with its own `build.sbt`, `project/build.properties`, and required plugin configuration in `project/plugins.sbt`.
    - Create protobuf source path:
      `<Application name>-lib/<Application name>-protobuf/src/main/protobuf/`
 
@@ -30,8 +30,9 @@ Execute this step **only if** `External Incoming Interface` in `spec_app.md` has
      - Service definitions declaring RPC methods for each command.
 
 4. **Include Protobuf Library in Main Application**:
-   - Configure project dependencies (e.g., in `build.sbt` or multi-module build) so that `<Application name>-main` depends on `<Application name>-lib` / `<Application name>-protobuf`.
-   - Configure Pekko gRPC / ScalaPB plugin to generate gRPC service interfaces and message classes.
+   - Configure Pekko gRPC / ScalaPB in the protobuf project's own build to generate and package the service interfaces and message classes, with compatible Scala and JVM versions.
+   - Give the library stable artifact coordinates and a version; publish it to the local repository before building the main application, and declare that versioned artifact in the main application's own `build.sbt`. Do not use a shared multi-module build or a source-directory dependency.
+   - Document the library-first build and local publishing commands so the application can be built independently after its dependency is published.
 
 5. **Implement gRPC Service & Wire to Domain Logic**:
    - In `<Application name>-main`, implement the generated gRPC service handlers.

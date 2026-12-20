@@ -71,7 +71,8 @@ spec_app.md (validated)
 - **Reference**: Read `${CLAUDE_PLUGIN_ROOT}/skills/build/references/step1-main-app.md`
 - **Summary**:
   - Read `spec_app.md` to extract application name, namespace, Scala/JVM versions, and domain information.
-  - Create the root folder `<Application name>` and main application module `<Application name>-main`.
+  - Create a root workspace folder `<Application name>` and an independent main application project `<Application name>-main` with its own `build.sbt` and `project/` files.
+  - Keep the main application, protobuf library, and each SDK in separate project folders with their own build and project files; do not make them modules of a shared root build.
   - Configure Scala & JVM versions per `Scala / Java Information`.
   - Implement domain logic using **FS2, Cats, and Cats Effect**:
     - Define models, commands, events, state, and errors.
@@ -96,9 +97,9 @@ spec_app.md (validated)
 - **Reference**: Read `${CLAUDE_PLUGIN_ROOT}/skills/build/references/step3-grpc-interface.md`
 - **Condition**: Execute **only if** `External Incoming Interface` in `spec_app.md` is `grpc`. Otherwise, skip.
 - **Summary**:
-  - Create the library folder `<Application name>-lib/<Application name>-protobuf`.
+  - Create the independent protobuf library project `<Application name>-lib/<Application name>-protobuf` with its own `build.sbt` and `project/` files.
   - Create protobuf contracts: `<Application name>-lib/<Application name>-protobuf/src/main/protobuf/<entity>.proto` with request messages matching entity commands.
-  - Include the protobuf library dependency in `<Application name>-main`.
+  - Publish the library locally and include it as a versioned dependency in `<Application name>-main`, building the library first.
   - Implement gRPC service handlers in the main application, wired to domain logic from Step 1.
 
 ---
@@ -107,7 +108,7 @@ spec_app.md (validated)
 - **Reference**: Read `${CLAUDE_PLUGIN_ROOT}/skills/build/references/step4-sdk.md`
 - **Condition**: Execute **only if** `Has SDK` in `spec_app.md` is `yes`. If `no`, skip and proceed to Step 5.
 - **Summary**:
-  - For each language listed in `Has SDK languages`, create a folder `<application-name>-<programming-language>-SDK`.
+  - For each language listed in `Has SDK languages`, create an independent project folder `<application-name>-<programming-language>-SDK` with its own language-appropriate build and project files (including `build.sbt` and `project/` for Scala).
   - Use protobuf files created in Step 3 to generate client SDK stubs, typed client wrappers, and build configurations.
 
 ---

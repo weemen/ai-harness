@@ -16,8 +16,9 @@ Build the base event-sourced main application using Apache Pekko, Scala, JVM, FS
 
 2. **Directory Structure**:
    - Create the root project folder named `<Application name>` (in lowercase).
-   - Inside `<Application name>`, create the main application folder named `<Application name>-main`.
-   - Setup a standard Scala build structure (e.g., `build.sbt`, `project/build.properties`, `src/main/scala/...`, `src/test/scala/...`).
+   - Treat this root as a workspace, not a shared sbt build. Inside it, create the independent main application project `<Application name>-main`.
+   - Inside `<Application name>-main`, set up its own standard Scala build structure (`build.sbt`, `project/build.properties`, any required `project/plugins.sbt`, `src/main/scala/...`, and `src/test/scala/...`).
+   - Keep the protobuf library and each SDK in separate project folders with their own build and project files, rather than subprojects in the main application's build.
 
 3. **Build Configuration & Toolchain**:
    - Configure Scala version and JVM compatibility per `Scala / Java Information`.

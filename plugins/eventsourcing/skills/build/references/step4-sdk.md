@@ -17,15 +17,15 @@ Execute this step **only if** `Has SDK` in `spec_app.md` has the value `yes`. If
    - Extract the list of target languages from `Has SDK languages` (e.g., `scala`, `python`, `php`, `typescript`, `go`).
 
 2. **For Each Target Language in `Has SDK languages`**:
-   - Create a dedicated SDK directory in the project root:
+   - Create a dedicated, independently buildable SDK project in the workspace root, separate from the main application and library builds:
      `<application-name>-<programming-language>-SDK` (e.g., `library-service-scala-SDK`, `library-service-python-SDK`).
-   - Use the `.proto` files created in Step 3 (`<Application name>-protobuf/src/main/protobuf/<entity_name>.proto`) as the contract source.
+   - Use the `.proto` files created in Step 3 (`<Application name>-lib/<Application name>-protobuf/src/main/protobuf/<entity_name>.proto`, relative to the workspace root) as the contract source. Configure generation paths explicitly and document the prerequisite; do not make the SDK a subproject of the library.
    - Set up the package / project manifest for the target language:
-     - **Scala**: `build.sbt` with ScalaPB and gRPC runtime dependencies.
+     - **Scala**: its own `build.sbt`, `project/build.properties`, and required `project/plugins.sbt`, with ScalaPB and gRPC runtime dependencies.
      - **Python**: `pyproject.toml` / `setup.py` with `grpcio` and `protobuf` tools.
      - **TypeScript / Node**: `package.json` with `@grpc/grpc-js` and `protobufjs` or `@protobuf-ts`.
      - **PHP**: `composer.json` with `grpc/grpc` and `google/protobuf`.
      - **Go**: `go.mod` with `google.golang.org/grpc` and `google.golang.org/protobuf`.
    - Compile/generate client stub classes and type definitions from the `.proto` files.
    - Provide a convenient client wrapper class providing ergonomic, typed methods for all service commands.
-   - Include a README with installation instructions and client usage examples.
+   - Include a README with independent build and installation instructions, any contract or locally published library prerequisites, and client usage examples.
