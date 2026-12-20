@@ -38,3 +38,9 @@ Execute this step **only if** `External Incoming Interface` in `spec_app.md` has
    - In `<Application name>-main`, implement the generated gRPC service handlers.
    - Forward gRPC requests into the domain command processing logic built in Step 1.
    - Return appropriate gRPC status codes (OK, INVALID_ARGUMENT, NOT_FOUND, ALREADY_EXISTS, INTERNAL) based on command execution and validation outcomes.
+
+6. **Configure and verify server reflection**:
+   - Add a boolean application setting `grpc.reflection.enabled`, overridable via `GRPC_REFLECTION_ENABLED`. Default it to `false`; enable it explicitly in the local development Compose configuration.
+   - When enabled, register the reflection service on the same gRPC server and port as the application services, using dependencies compatible with the generated Pekko gRPC / ScalaPB stack. When disabled, do not register it. Expose all generated service descriptors through reflection.
+   - Document the setting, local default, override, and the security implications of exposing service metadata; do not enable reflection in production by default.
+   - Add an integration test that starts the server with reflection enabled and verifies service discovery and descriptors, and another that confirms reflection is unavailable when disabled. Verify normal RPCs work in both configurations.

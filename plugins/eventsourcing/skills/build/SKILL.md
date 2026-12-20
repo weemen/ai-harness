@@ -101,6 +101,7 @@ spec_app.md (validated)
   - Create protobuf contracts: `<Application name>-lib/<Application name>-protobuf/src/main/protobuf/<entity>.proto` with request messages matching entity commands.
   - Publish the library locally and include it as a versioned dependency in `<Application name>-main`, building the library first.
   - Implement gRPC service handlers in the main application, wired to domain logic from Step 1.
+  - Make gRPC server reflection configurable, enabled for local development and disabled by default otherwise.
 
 ---
 
