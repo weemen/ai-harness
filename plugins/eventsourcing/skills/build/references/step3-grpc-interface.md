@@ -17,13 +17,13 @@ Execute this step **only if** `External Incoming Interface` in `spec_app.md` has
    - Read entity definitions and command parameters from **Domain Information**.
 
 2. **Create Library Directory Structure**:
-   - In the application root folder, create a library folder named `<Application name>-lib`.
-   - Inside `<Application name>-lib`, create an independent project folder named `<Application name>-protobuf`, with its own `build.sbt`, `project/build.properties`, and required plugin configuration in `project/plugins.sbt`.
+   - In the workspace root, create a library folder named `lib`.
+   - Inside `lib`, create an independent project folder named `<Application name>-protobuf`, with its own `build.sbt`, `project/build.properties`, and required plugin configuration in `project/plugins.sbt`.
    - Create protobuf source path:
-     `<Application name>-lib/<Application name>-protobuf/src/main/protobuf/`
+     `lib/<Application name>-protobuf/src/main/protobuf/`
 
 3. **Define Protocol Buffers (`.proto`)**:
-   - For each entity in **Domain Information**, create `<entity_name>.proto` under `<Application name>-lib/<Application name>-protobuf/src/main/protobuf/<entity_name>.proto`.
+   - For each entity in **Domain Information**, create `lib/<Application name>-protobuf/src/main/protobuf/<entity_name>.proto`.
    - For each command in the entity table, define:
      - Request messages matching the command attributes (e.g., `AddBookRequest { string title = 1; string isbn = 2; string author = 3; }`).
      - Response messages (e.g., `AddBookResponse { string book_id = 1; ... }`).
@@ -35,7 +35,7 @@ Execute this step **only if** `External Incoming Interface` in `spec_app.md` has
    - Document the library-first build and local publishing commands so the application can be built independently after its dependency is published.
 
 5. **Implement gRPC Service & Wire to Domain Logic**:
-   - In `<Application name>-main`, implement the generated gRPC service handlers.
+   - In `app/<Application name>-main`, implement the generated gRPC service handlers.
    - Forward gRPC requests into the domain command processing logic built in Step 1.
    - Return appropriate gRPC status codes (OK, INVALID_ARGUMENT, NOT_FOUND, ALREADY_EXISTS, INTERNAL) based on command execution and validation outcomes.
 
